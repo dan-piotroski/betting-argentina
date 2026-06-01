@@ -1,0 +1,36 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Dados brutos e processados (muito grandes + sensíveis)
+data/raw/
+data/processed/
+data/features/
+data/models/
+
+# Credenciais e sessões de browser (NUNCA no git)
+state/*.json
+
+# Logs e relatórios gerados
+logs/
+reports/*.png
+reports/*.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Ficheiros temporários
+*.tmp
+*.bak
+~$*
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
