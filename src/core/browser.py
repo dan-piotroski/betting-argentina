@@ -6,6 +6,10 @@ Uso:
 """
 
 import time
+import sys
+
+# No Linux (EC2) nao ha display — headless obrigatorio
+_HEADLESS_AUTO = sys.platform == "linux"
 
 
 _FETCH_JS = """
@@ -43,10 +47,18 @@ _BROWSER_ARGS = [
     "--start-maximized",
 ]
 
+_BROWSER_ARGS_HEADLESS = [
+    "--disable-blink-features=AutomationControlled",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+]
+
 
 def criar_contexto(p, storage_file, headless=False, slow_mo=100, sofascore=False):
     """Lança browser e cria context com configuração padrão. Retorna (browser, context)."""
-    browser = p.chromium.launch(headless=headless, slow_mo=slow_mo, args=_BROWSER_ARGS)
+    use_headless = headless or _HEADLESS_AUTO
+    args = _BROWSER_ARGS_HEADLESS if use_headless else _BROWSER_ARGS
+    browser = p.chromium.launch(headless=use_headless, slow_mo=slow_mo, args=args)
     context = browser.new_context(
         storage_state=str(storage_file) if storage_file.exists() else None,
         locale="pt-BR",
